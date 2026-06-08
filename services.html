@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services | Professional Touch Kitchens KZN</title>
+  <meta name="description" content="Full-service cabinetry and kitchen solutions in KwaZulu-Natal. Custom design, cabinetry, granite & quartz countertops, installation, plumbing and electrical — all under one roof." />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ── SERVICE BLOCKS ── */
+    .service-block {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 480px;
+    }
+    .service-block:nth-child(even) .service-block__visual { order: 2; }
+    .service-block:nth-child(even) .service-block__content { order: 1; }
+
+    .service-block__visual {
+      position: relative;
+      overflow: hidden;
+      background: var(--charcoal);
+    }
+    .service-block__visual img { width:100%; height:100%; object-fit:cover; display:block; opacity:0.75; transition: opacity 0.4s; }
+    .service-block:hover .service-block__visual img { opacity: 0.9; }
+    .service-block__placeholder {
+      width:100%; height:100%; min-height:480px;
+      display:flex; align-items:center; justify-content:center;
+      background: linear-gradient(160deg, var(--charcoal) 0%, var(--dark) 100%);
+      font-size:5rem; color:rgba(201,146,42,0.12);
+    }
+    /* Step number watermark */
+    .service-block__step {
+      position: absolute;
+      bottom: 2rem; right: 2rem;
+      font-family: var(--font-heading);
+      font-size: 7rem;
+      color: rgba(201,146,42,0.12);
+      line-height: 1;
+      font-weight: 700;
+    }
+
+    .service-block__content {
+      background: var(--charcoal);
+      padding: 4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-bottom: 1px solid var(--border);
+    }
+    /* Alternating gold left border */
+    .service-block:nth-child(odd) .service-block__content { border-left: 2px solid var(--gold); }
+    .service-block:nth-child(even) .service-block__content { border-right: 2px solid var(--gold); }
+
+    .service-block__content h2 { margin-bottom: 0.4rem; }
+    .service-block__content .gold-line { margin: 1rem 0 1.5rem; }
+    .service-block__content ul { list-style:none; margin: 1rem 0 2rem; }
+    .service-block__content ul li {
+      padding: 0.4rem 0;
+      color: var(--text-light);
+      display: flex; gap: 0.7rem; align-items: flex-start;
+      font-size: 0.9rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .service-block__content ul li:last-child { border-bottom: none; }
+    .service-block__content ul li::before { content: '—'; color: var(--gold); font-weight: 700; flex-shrink: 0; }
+
+    @media (max-width: 900px) {
+      .service-block { grid-template-columns: 1fr; min-height: auto; }
+      .service-block:nth-child(even) .service-block__visual,
+      .service-block:nth-child(even) .service-block__content { order: unset; }
+      .service-block__visual { min-height: 260px; }
+      .service-block__placeholder { min-height: 260px; }
+      .service-block__content { padding: 2.5rem 2rem; border-left: none !important; border-right: none !important; border-top: 2px solid var(--gold) !important; }
+    }
+
+    /* ── WHO WE SERVE ── */
+    .serve-card {
+      background: var(--charcoal);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--gold);
+      padding: 2.5rem 2rem;
+      text-align: center;
+      transition: transform 0.3s;
+    }
+    .serve-card:hover { transform: translateY(-4px); }
+    .serve-card .icon { font-size: 2.2rem; margin-bottom: 1rem; display: block; }
+    .serve-card h3 { color: var(--white); margin-bottom: 0.6rem; }
+    .serve-card p  { font-size: 0.88rem; color: var(--text-muted); margin: 0; }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <a href="index.html" class="nav__logo">
+      <img src="logo.png" alt="Professional Touch Kitchens" class="nav__logo-img" />
+    </a>
+    <ul class="nav__links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html" class="active">Services</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav__cta">
+      <a href="tel:0784226576" class="nav__phone">☎ 078 422 6576</a>
+      <a href="contact.html" class="btn btn--gold">Get a Quote</a>
+    </div>
+    <button class="nav__hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="page-hero">
+    <span class="overline" style="display:block;margin-bottom:0.5rem;">What We Offer</span>
+    <h1>Our Services</h1>
+    <p>Everything your project needs — design, fabrication, installation — handled by one team.</p>
+  </div>
+
+  <!-- SERVICE BLOCKS -->
+  <div style="background:var(--black);">
+
+    <div class="service-block">
+      <div class="service-block__visual">
+        <img src="photos/kitchen-11.jpg" alt="Luxury kitchen design by Professional Touch Kitchens" />
+        <span class="service-block__step">01</span>
+      </div>
+      <div class="service-block__content">
+        <span class="overline">Step 01</span>
+        <h2>3D Design &amp; Space Planning</h2>
+        <div class="gold-line"></div>
+        <p>Every project starts with a detailed design phase. We create custom 3D renders so you can see and approve exactly what you'll get — before a single cut is made.</p>
+        <ul>
+          <li>Custom cabinet and kitchen design</li>
+          <li>Photorealistic 3D renders and visualisations</li>
+          <li>Floor plans and space planning</li>
+          <li>Material and finish selection guidance</li>
+          <li>Design revisions until you're happy</li>
+        </ul>
+        <a href="contact.html" class="btn btn--gold">Start with a Consultation</a>
+      </div>
+    </div>
+
+    <div class="service-block">
+      <div class="service-block__visual">
+        <img src="photos/kitchen-3.jpg" alt="Custom cabinetry by Professional Touch Kitchens" />
+        <span class="service-block__step">02</span>
+      </div>
+      <div class="service-block__content">
+        <span class="overline">Step 02</span>
+        <h2>Custom Cabinetry</h2>
+        <div class="gold-line"></div>
+        <p>We fabricate fully custom cabinetry built to your exact dimensions and design. No off-the-shelf units — every piece is made specifically for your space.</p>
+        <ul>
+          <li>Custom kitchens — any style, any configuration</li>
+          <li>Bathroom vanities and cabinetry</li>
+          <li>Bedroom wardrobes and built-in cupboards</li>
+          <li>Home office and storage solutions</li>
+          <li>Choice of finishes, materials and hardware</li>
+        </ul>
+        <a href="gallery.html" class="btn btn--gold">See Our Work</a>
+      </div>
+    </div>
+
+    <div class="service-block">
+      <div class="service-block__visual">
+        <img src="photos/countertop-1.jpg" alt="Countertop fabrication by Professional Touch Kitchens" />
+        <span class="service-block__step">03</span>
+      </div>
+      <div class="service-block__content">
+        <span class="overline">Step 03</span>
+        <h2>Countertop Fabrication &amp; Supply</h2>
+        <div class="gold-line"></div>
+        <p>We supply and fabricate premium stone countertops in-house — precision-cut and finished for a flawless result. No middlemen, no markup on supply.</p>
+        <ul>
+          <li>Granite — natural stone, durable and timeless</li>
+          <li>Quartz — engineered, low-maintenance, consistent</li>
+          <li>Other stone options available on request</li>
+          <li>Custom edge profiles and cutouts</li>
+          <li>Supply-only available for contractors</li>
+        </ul>
+        <a href="contact.html" class="btn btn--gold">Get a Countertop Quote</a>
+      </div>
+    </div>
+
+    <div class="service-block">
+      <div class="service-block__visual">
+        <img src="photos/kitchen-9.jpg" alt="Full kitchen installation by Professional Touch Kitchens" />
+        <span class="service-block__step">04</span>
+      </div>
+      <div class="service-block__content">
+        <span class="overline">Step 04</span>
+        <h2>Installation &amp; Finishing</h2>
+        <div class="gold-line"></div>
+        <p>Our installation team handles everything — cabinetry, countertops, plumbing connections and electrical. You don't need to source separate trades.</p>
+        <ul>
+          <li>Full cabinetry and countertop installation</li>
+          <li>Plumbing connections — sinks, taps, dishwashers</li>
+          <li>Electrical solutions — under-cabinet lighting, appliance points</li>
+          <li>Snagging and final quality checks</li>
+          <li>Site clean-up and professional handover</li>
+        </ul>
+        <a href="contact.html" class="btn btn--gold">Discuss Your Project</a>
+      </div>
+    </div>
+
+    <div class="service-block">
+      <div class="service-block__visual">
+        <img src="photos/commercial-3.jpg" alt="Commercial kitchen project by Professional Touch Kitchens" />
+        <span class="service-block__step">05</span>
+      </div>
+      <div class="service-block__content">
+        <span class="overline">Commercial &amp; Trade</span>
+        <h2>Commercial Projects &amp; Contractor Partnerships</h2>
+        <div class="gold-line"></div>
+        <p>We work with builders, contractors, interior designers and property developers across KZN. Reliable delivery, trade pricing, and the capacity to handle multi-unit projects.</p>
+        <ul>
+          <li>Multi-unit residential developments</li>
+          <li>Commercial fit-outs and office kitchens</li>
+          <li>Contractor trade accounts available</li>
+          <li>Bulk countertop supply for builders</li>
+          <li>Consistent quality across multiple units</li>
+        </ul>
+        <a href="contact.html" class="btn btn--gold">Talk to Us About Trade</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- WHO WE SERVE -->
+  <section class="section" style="background:var(--dark);">
+    <div class="container text-center">
+      <span class="overline">Who We Work With</span>
+      <h2>Built for Homeowners, Contractors &amp; Developers</h2>
+      <div class="gold-line gold-line--center"></div>
+      <div class="grid-3" style="margin-top:3rem;">
+        <div class="serve-card">
+          <span class="icon">🏠</span>
+          <h3>Homeowners</h3>
+          <p>Your home deserves a kitchen that's truly custom. We guide you through design choices and handle everything so you can focus on the result, not the process.</p>
+        </div>
+        <div class="serve-card">
+          <span class="icon">🏗️</span>
+          <h3>Builders &amp; Contractors</h3>
+          <p>Dependable supply and installation on your schedule. Trade accounts, consistent quality, and a team that shows up — making your jobs run smoothly.</p>
+        </div>
+        <div class="serve-card">
+          <span class="icon">🏢</span>
+          <h3>Developers &amp; Designers</h3>
+          <p>From 3D concepts to complete fit-out across multiple units. We work alongside interior designers and developers who need a specialist they can trust at scale.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="background:var(--charcoal);border-top:2px solid var(--gold);padding:5rem 0;text-align:center;position:relative;overflow:hidden;">
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse 50% 100% at 50% 0%,rgba(201,146,42,0.08) 0%,transparent 70%);"></div>
+    <div class="container" style="position:relative;z-index:1;">
+      <span class="overline" style="display:block;margin-bottom:0.5rem;">Ready to Get Started?</span>
+      <h2>Let's Build Something Exceptional</h2>
+      <p style="color:var(--silver);max-width:520px;margin:0.5rem auto 2.5rem;">Contact us for a free consultation. We'll discuss your project and provide a detailed quote at no obligation.</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+        <a href="contact.html" class="btn btn--gold">Get a Free Quote</a>
+        <a href="https://wa.me/27784226576" target="_blank" class="btn btn--outline">💬 WhatsApp Us</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <img src="logo.png" alt="Professional Touch Kitchens" style="height:64px;width:64px;border-radius:50%;object-fit:contain;margin-bottom:1rem;display:block;" />
+          <h3>Professional Touch Kitchens</h3>
+          <span class="tagline">KwaZulu-Natal's Turnkey Kitchen Specialists</span>
+          <p>Custom cabinetry, countertops and full kitchen solutions. Concept to completion — one company, 10+ years experience.</p>
+        </div>
+        <div>
+          <h4>Pages</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer__contact">
+          <h4>Contact</h4>
+          <p>📞 <a href="tel:0784226576">078 422 6576</a></p>
+          <p>✉️ <a href="mailto:protouch.kitchens@gmail.com">protouch.kitchens@gmail.com</a></p>
+          <p>📍 KwaZulu-Natal, South Africa</p>
+          <p style="margin-top:1.2rem;"><a href="https://wa.me/27784226576" target="_blank" class="btn btn--gold" style="font-size:0.7rem;padding:0.6rem 1.4rem;">💬 WhatsApp Us</a></p>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>© 2026 Professional Touch Kitchens. All rights reserved.</p>
+        <div class="footer__social">
+          <a href="https://www.facebook.com/profile.php?id=100092699079545" target="_blank">Facebook</a>
+          <a href="https://www.instagram.com/protouch_kitchens" target="_blank">Instagram</a>
+          <a href="https://www.tiktok.com/@protouch_kitchens" target="_blank">TikTok</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/27784226576" class="whatsapp-float" target="_blank" title="Chat on WhatsApp">💬</a>
+
+</body>
+</html>
